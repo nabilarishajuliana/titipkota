@@ -1,22 +1,87 @@
 @import "tailwindcss";
 
+/* ================= TOKEN DESAIN TITIPKOTA ================= */
 @theme {
-  /* Warna brand TitipKota */
   --color-primary: #2A9D8F;
   --color-primary-dark: #1F7A6F;
   --color-primary-soft: #E6F4F2;
+  --color-primary-mid: #B8E0DA;
   --color-accent: #E76F51;
+  --color-accent-dark: #C24B2C;
+  --color-accent-soft: #FDEEE9;
   --color-ink: #16262C;
   --color-ink2: #55696F;
+  --color-ink3: #8CA0A6;
   --color-line: #E2EAEC;
+  --color-line2: #EFF4F5;
   --color-bg: #F5F8F8;
+  --color-ok: #2E9E63;
+  --color-ok-soft: #E6F5EC;
+  --color-warn: #B97A0C;
+  --color-warn-soft: #FDF3E2;
+  --color-bad: #D35549;
+  --color-bad-soft: #FBEBE9;
+  --color-wa: #25D366;
+  --color-night: #0F2429;
 
-  /* Font */
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(22 38 44 / 0.05), 0 4px 14px rgb(22 38 44 / 0.05);
+  --shadow-lift: 0 10px 40px rgb(22 38 44 / 0.18);
+
+  --animate-naik: naik 0.24s cubic-bezier(0.2, 0.9, 0.3, 1);
+  --animate-muncul: muncul 0.2s ease-out;
+  --animate-toast: toast 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+
+  @keyframes naik {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+  @keyframes muncul {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes toast {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 }
 
-body {
-  font-family: var(--font-sans);
-  background: var(--color-bg);
-  color: var(--color-ink);
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    background: #e9eff0;
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+/* Latar belakang mode simulasi (desktop) */
+@utility sim-bg {
+  background:
+    radial-gradient(circle at 15% 20%, #d8efea 0, transparent 42%),
+    radial-gradient(circle at 85% 85%, #fbe4dc 0, transparent 38%),
+    #e9eff0;
 }
