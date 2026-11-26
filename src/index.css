@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@theme {
+  /* Warna brand TitipKota */
+  --color-primary: #2A9D8F;
+  --color-primary-dark: #1F7A6F;
+  --color-primary-soft: #E6F4F2;
+  --color-accent: #E76F51;
+  --color-ink: #16262C;
+  --color-ink2: #55696F;
+  --color-line: #E2EAEC;
+  --color-bg: #F5F8F8;
+
+  /* Font */
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
